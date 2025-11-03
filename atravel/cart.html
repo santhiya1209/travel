@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contact</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+    *{
+     font-family: 'Open Sans', sans-serif;
+}
+.navbar {
+    background-color: rgb(248, 249, 249);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 10px 5%;
+    /* Use flex-direction column to stack the top bar and links bar vertically */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top Bar Styling */
+.navbar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 10px; /* Space between the two rows */
+}
+
+/* Logo Styling */
+.logo img {
+    height: 120px; /* Adjust size as needed */
+    vertical-align: middle;
+}
+
+/* Search Bar Styling */
+.search-container {
+    display: flex;
+    align-items: center;
+    flex-grow: 1; /* Allows the search bar to take up available space */
+    max-width: 600px; /* Max width for large screens */
+    margin: 0 20px;
+    height: 80px;
+    position: relative;
+    color: white;
+}
+
+.search-container input {
+    width: 100%;
+    background-color: #f31b03;
+    padding: 10px 40px 10px 15px; /* Adjust padding for the icon */
+    border: 1px solid #ccc;
+    border-radius: 50px; /* Rounded corners */
+    font-size: 16px;
+    height: 60px;
+   
+}
+
+.search-icon {
+    position: absolute;
+    right: 15px;
+    color:white;
+}
+
+/* User Icons Styling */
+.user-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Equal gap between icons and profile image */
+}
+
+.icon {
+    font-size: 34px;
+    color:black;
+    cursor: pointer;
+}
+
+.profile-img {
+    height: 80px;
+    width: 80px;
+    border-radius: 50%; /* Makes the image round */
+    object-fit: cover;
+    cursor: pointer;
+}
+
+/* Navigation Links Bar Styling */
+.navbar-links {
+    display: flex;
+    justify-content: center; /* Center the links */
+    width: 100%;
+    gap: 60px; /* Space between links */
+}
+
+.navbar-links a {
+    text-decoration: none;
+    color: black;
+    font-size: 1.4rem;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.navbar-links a:hover {
+    color: #000;
+}
+
+/* Active link styling with an underline effect */
+.navbar-links a.active {
+    color: black; /* Active color */
+    font-weight: bold;
+}
+
+.navbar-links a.active::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: black;
+    left: 0;
+    bottom: -5px; /* Position the line below the text */
+}
+
+/* Responsiveness for smaller screens */
+@media (max-width: 768px) {
+    .navbar-top {
+        flex-wrap: wrap;
+        justify-content: center; /* Center elements on smaller screens */
+        margin-bottom: 10px;
+    }
+
+    .logo {
+        flex-basis: 100%; /* Logo takes full width */
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .search-container {
+        flex-basis: 100%; /* Search bar takes full width */
+        margin: 10px 0;
+        max-width: 100%; /* Remove max-width constraint */
+    }
+    
+    .user-icons {
+        flex-basis: 100%; /* Icons take full width */
+        justify-content: center; /* Center the icons */
+        margin-top: 10px;
+    }
+
+    .navbar-links {
+        flex-direction: column; /* Stack links vertically */
+        align-items: center;
+        gap: 0;
+    }
+    
+    .navbar-links a {
+        padding: 10px 0;
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .navbar-links a.active::after {
+        bottom: 0; /* Adjust line position for vertical layout */
+    }
+}
+.checkbox-container {
+    display: flex; /* Enables flexbox for horizontal layout */
+    background-color: #4CAF50; /* Green background */
+    padding: 20px;
+    width:50%;
+    height:80px;
+    margin: 0 auto;
+    border-radius: 8px;
+    gap: 20px; /* Spacing between checkboxes */
+    flex-wrap: wrap; /* Allows checkboxes to wrap on smaller screens */
+    justify-content: center; /* Centers items when wrapped */
+}
+
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: white;
+    font-size: 1.1em;
+}
+
+.checkbox-wrapper input[type="checkbox"] {
+    /* Hide default checkbox */
+    opacity: 0;
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+.checkbox-wrapper span {
+    position: relative;
+    padding-left: 30px; /* Space for custom checkbox */
+}
+
+.checkbox-wrapper span::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid white;
+    border-radius: 50px;
+    background-color: transparent;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.checkbox-wrapper input[type="checkbox"]:checked + span::before {
+    background-color: white;
+    border-color: white;
+}
+
+.checkbox-wrapper input[type="checkbox"]:checked + span::after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    width: 6px;
+    height: 12px;
+    border: solid #4CAF50; /* Checkmark color */
+    border-width: 0 3px 3px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .checkbox-container {
+        flex-direction: column; /* Stack checkboxes vertically on small screens */
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+.container-1 {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    background-color: #fff;
+    border: 4px solid black;
+   
+}
+
+/* Section titles */
+.section-title {
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Left side: Product List styles */
+.product-list-container {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.product-item:last-child {
+    border-bottom: none;
+}
+
+.product-image {
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-details {
+    flex: 1;
+}
+
+.product-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: black;
+    font-size: 1.2rem;
+}
+
+.product-quantity-box {
+    text-align: center;
+     color: black;
+    font-size: 1.2rem;
+}
+
+.product-quantity-box input {
+    width: 50px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 5px;
+
+}
+
+.product-price {
+    font-weight: 600;
+    color: black;
+    width: 80px;
+    text-align: right;
+}
+
+/* Right side: Order Summary styles */
+.order-summary-container {
+    flex: 1;
+    background-color: #f31b03;
+    padding: 20px;
+    border-radius: 8px;
+    border: 4px solid black;
+}
+
+.summary-details {
+    margin-bottom: 20px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+
+.summary-line.coupon span:last-child {
+    color: #e74c3c;
+    font-weight: 500;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 1.2em;
+    padding-top: 15px;
+    border-top: 2px solid #eee;
+}
+
+.checkout-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background-color: #ff0000;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.checkout-button:hover {
+    background-color: #0056b3;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .container-1 {
+        flex-direction: column; /* Stack columns vertically */
+    }
+
+    .product-list-container {
+        flex: auto;
+    }
+
+    .order-summary-container {
+        flex: auto;
+    }
+
+    .product-item {
+        flex-wrap: wrap;
+        text-align: left;
+    }
+
+    .product-details {
+        flex: 1 1 100%; /* Allow details to take full width */
+    }
+
+    .product-quantity-box,
+    .product-price {
+        width: auto; /* Allow quantity and price to adjust */
+        text-align: left;
+        margin-top: 10px;
+    }
+
+    .product-price {
+        flex: 1;
+        text-align: right;
+    }
+}
+.site-footer {
+    background-color: #333;
+    padding: 40px 20px 20px;
+    margin-top: 80px; /* Provides space between content and footer */
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Aligns content to the top within the flex container */
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap; /* Allows items to wrap on smaller screens */
+}
+
+.footer-left, .footer-center, .footer-right {
+    padding: 10px;
+}
+
+/* Left Side: Logo */
+.footer-left {
+    flex: 1;
+    min-width: 150px; /* Minimum width for logo section */
+}
+
+.footer-logo {
+    max-width: 100%;
+    height: 200px;
+}
+
+/* Center: Navigation Links */
+.footer-center {
+    flex: 3;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    min-width: 400px; /* Minimum width for link groups */
+}
+
+.footer-links-group {
+    margin-bottom: 20px;
+}
+
+.footer-center h4 {
+    color: white;
+    padding:20px;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.footer-center ul {
+    list-style: none;
+}
+
+.footer-center ul li a {
+    color:white;
+    line-height: 1.4;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+}
+
+.footer-center ul li a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Right Side: Profile Image */
+.footer-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end; /* Aligns the image to the right within its container */
+    min-width: 120px;
+}
+
+.profile-img{
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* Makes the image round */
+    object-fit: cover; /* Ensures the image covers the area without stretching */
+
+}
+
+/* Follow on Us & Social Icons */
+.footer-social {
+    max-width: 1200px;
+    margin: 20px auto;
+    text-align: right;
+    padding-top: 20px;
+}
+
+.footer-social p {
+    margin-bottom: 10px;
+    font-size: 20px;
+    color: white;
+    text-align: right;
+}
+
+.footer-social a {
+    color: #fff;
+    font-size: 24px;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+/* Add specific colors or hover effects as needed for icons */
+.footer-social .fa-youtube:hover { color: #ff0000; }
+.footer-social .fa-chrome:hover { color: #4285F4; }
+.footer-social .fa-facebook-f:hover { color: #3b5998; }
+.footer-social .fa-twitter:hover { color: #55acee; }
+
+
+/* Footer Bottom */
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    padding-top: 20px;
+
+}
+
+.footer-bottom p {
+    font-size: 1.4rem;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.footer-bottom a {
+    color: white;
+    font-size: 1.4rem;
+    text-decoration: none;
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design: Media Query for smaller screens */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column; /* Stacks items vertically */
+        align-items: center; /* Centers items in the stack */
+    }
+
+    .footer-left, .footer-center, .footer-right {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .footer-center {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-links-group {
+        margin-bottom: 20px;
+    }
+
+    .footer-right {
+        justify-content: center; /* Centers the profile image on small screens */
+    }
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+        <div class="navbar-top">
+            <div class="logo">
+                <img src="images/logo1.png" alt="Logo">
+            </div>
+
+            <div class="search-container">
+                <input type="text" placeholder="Search destinations, packages, etc.">
+                <i class="fa fa-search search-icon"></i>
+            </div>
+
+            <div class="user-icons">
+              <img src="images/Photo by Joey Nicotra.png" alt="Profile" class="profile-img">
+              <a href="wishlist.html"><i class="fa fa-heart icon"></i></a>  
+              <a href="cart.html"><i class="fa fa-shopping-cart icon"></i></a> 
+                   <i class="fa fa-bell icon"></i>
+            </div>
+        </div>
+
+        <nav class="navbar-links">
+            <a href="index.html">Home Page</a>
+            <a href="destination.html">Destinations</a>
+            <a href="categories.html">Categories</a>
+            <a href="packages.html">Package</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+
+<br><br>
+
+
+    <br><br>
+     <div class="container-1">
+        <!-- Left Side: Product List -->
+        <div class="product-list-container">
+            <h2 class="section-title">Product    Names    Quantity    Subtotal</h2>
+            <div class="product-item">
+                <div class="product-image">
+                    <img src="images/c2.png" alt="Product Image">
+                </div>
+                <div class="product-details">
+                    <div class="product-name">Bali vacation Trip</div>
+
+                </div>
+                <div class="product-quantity-box">
+                    <label for="quantity-1">Quantity:</label>
+                    <input type="number" id="quantity-1" value="1" min="1">
+                </div>
+                <div class="product-price">$25000</div>
+            </div>
+           
+        </div>
+
+        <!-- Right Side: Order Summary -->
+        <div class="order-summary-container">
+            <h2 class="section-title">Order Summary</h2>
+            <div class="summary-details">
+                <div class="summary-line">
+                    <span>Booking package (3 subtotal)</span>
+                    <span>$348</span>
+                </div>
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <span>Rs.25000</span>
+                </div>
+                <div class="summary-line">
+                    <span>Taxes</span>
+                    <span>Rs.00.0</span>
+                </div>
+                <div class="summary-line coupon">
+                    <span>Coupon Discount</span>
+                    <span>$rs.5000</span>
+                </div>
+            </div>
+            <div class="summary-total">
+                <span>Total</span>
+                <span>$2000</span>
+            </div>
+            <button class="checkout-button">Proceed to Checkout</button>
+        </div>
+    </div>
+
+     <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Left side: Logo image -->
+            <div class="footer-left">
+                <img src="images/logo.png" alt="Company Logo" class="footer-logo">
+            </div>
+
+            <!-- Center: Navigation Links -->
+            <div class="footer-center">
+                <div class="footer-links-group">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="#">Who We Are</a></li>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Success</a></li>
+                        <li><a href="#">Vacation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Browse</a></li>
+                        <li><a href="#">Packages</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#">Adventure</a></li>
+                        <li><a href="#">Beach</a></li>
+                        <li><a href="#">City Tours</a></li>
+                        <li><a href="#">Family</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Contact & Social</h4>
+                    <ul>
+                        <li><a href="#">123 saik Street,Chennai,TN</a></li>
+                        <li><a href="#">+91-7867980-688</a></li>
+                        <li><a href="#">Wan@wanderwiaetravel.com</a></li>
+                        <li><a href="#">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right side: Profile image -->
+            <div class="footer-right">
+                <img src="images/f1.png" alt="Profile" class="profile-img">
+            </div>
+        </div>
+
+        <!-- Follow on Us section -->
+        <div class="footer-social">
+            <p>Follow on us:</p>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="Chrome"><i class="fab fa-chrome"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+
+        <!-- Footer Bottom: Copyright and T&C -->
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> wanderwisevacation. All rights reserved.</p>
+            <p><a href="#">Terms and Conditions</a> | <a href="#">Privacy Policy</a></p>
+        </div>
+    </footer>
+ <script src="js/script.js"></script>
+    
+</body>
+</html>
+</body>
+</html>

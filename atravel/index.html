@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+*{
+     font-family: 'Open Sans', sans-serif;
+}
+.navbar {
+    background-color: rgb(248, 249, 249);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 10px 5%;
+    /* Use flex-direction column to stack the top bar and links bar vertically */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top Bar Styling */
+.navbar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 10px; /* Space between the two rows */
+}
+
+/* Logo Styling */
+.logo img {
+    height: 120px; /* Adjust size as needed */
+    vertical-align: middle;
+}
+
+/* Search Bar Styling */
+.search-container {
+    display: flex;
+    align-items: center;
+    flex-grow: 1; /* Allows the search bar to take up available space */
+    max-width: 600px; /* Max width for large screens */
+    margin: 0 20px;
+    height: 80px;
+    position: relative;
+    color: white;
+}
+
+.search-container input {
+    width: 100%;
+    background-color: #f31b03;
+    padding: 10px 40px 10px 15px; /* Adjust padding for the icon */
+    border: 1px solid #ccc;
+    border-radius: 50px; /* Rounded corners */
+    font-size: 16px;
+    height: 60px;
+   
+}
+
+.search-icon {
+    position: absolute;
+    right: 15px;
+    color:white;
+}
+
+/* User Icons Styling */
+.user-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Equal gap between icons and profile image */
+}
+
+.icon {
+    font-size: 34px;
+    color:black;
+    cursor: pointer;
+}
+
+.profile-img {
+    height: 80px;
+    width: 80px;
+    border-radius: 50%; /* Makes the image round */
+    object-fit: cover;
+    cursor: pointer;
+}
+
+/* Navigation Links Bar Styling */
+.navbar-links {
+    display: flex;
+    justify-content: center; /* Center the links */
+    width: 100%;
+    gap: 60px; /* Space between links */
+}
+
+.navbar-links a {
+    text-decoration: none;
+    color: black;
+    font-size: 1.4rem;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.navbar-links a:hover {
+    color: #000;
+}
+
+/* Active link styling with an underline effect */
+.navbar-links a.active {
+    color: black; /* Active color */
+    font-weight: bold;
+}
+
+.navbar-links a.active::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: black;
+    left: 0;
+    bottom: -5px; /* Position the line below the text */
+}
+
+/* Responsiveness for smaller screens */
+@media (max-width: 768px) {
+    .navbar-top {
+        flex-wrap: wrap;
+        justify-content: center; /* Center elements on smaller screens */
+        margin-bottom: 10px;
+    }
+
+    .logo {
+        flex-basis: 100%; /* Logo takes full width */
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .search-container {
+        flex-basis: 100%; /* Search bar takes full width */
+        margin: 10px 0;
+        max-width: 100%; /* Remove max-width constraint */
+    }
+    
+    .user-icons {
+        flex-basis: 100%; /* Icons take full width */
+        justify-content: center; /* Center the icons */
+        margin-top: 10px;
+    }
+
+    .navbar-links {
+        flex-direction: column; /* Stack links vertically */
+        align-items: center;
+        gap: 0;
+    }
+    
+    .navbar-links a {
+        padding: 10px 0;
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .navbar-links a.active::after {
+        bottom: 0; /* Adjust line position for vertical layout */
+    }
+}
+/* The main container limits the width of the content on large screens for readability */
+.container {
+    max-width: 1800px; /* Adjust as needed for your design */
+    margin: 20px auto; /* Centers the container horizontally and adds vertical spacing */
+    padding: 0 20px;  /* Adds padding on the sides for smaller screens, preventing content from touching the edges */
+    background-color: #fff;
+
+}
+
+/* Styles for the image */
+.full-width-img {
+    width: 100%;      /* Makes the image take the full width of its parent container */
+    height: auto;     /* Maintains the image's aspect ratio, preventing distortion */
+    display: block;   /* Removes any default inline margins/spacing issues */
+}
+
+/* Main container and title styling */
+.main-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center; /* Center the title horizontally */
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    color: orange;
+}
+
+/* Card container layout using Flexbox */
+.cards-container {
+    display: flex; /* Establishes a flex container */
+    flex-wrap: wrap; /* Allows cards to wrap to the next line on smaller screens */
+    justify-content: center; /* Centers the cards horizontally when there is extra space */
+    gap: 20px; /* Provides spacing between the cards */
+}
+
+/* Card styling */
+.card {
+    background-color: #f31b03;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: center;
+    flex: 1 1 180px; /* Allows cards to grow and shrink, with a minimum width of 180px */
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+/* Rounded image styling */
+.card img {
+    width: 150px; /* Fixed size for the circular image */
+    height: 150px; /* Fixed size for the circular image */
+    border-radius: 50%; /* Makes the image perfectly round */
+    object-fit: cover; /* Ensures the image fills the area without distortion */
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+}
+
+/* Responsive adjustments using media queries */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2em;
+    }
+    .card {
+        flex-basis: 100%; /* On small screens, cards take up the full width */
+    }
+}
+.site-footer {
+    background-color: #333;
+    padding: 40px 20px 20px;
+    margin-top: 80px; /* Provides space between content and footer */
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Aligns content to the top within the flex container */
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap; /* Allows items to wrap on smaller screens */
+}
+
+.footer-left, .footer-center, .footer-right {
+    padding: 10px;
+}
+
+/* Left Side: Logo */
+.footer-left {
+    flex: 1;
+    min-width: 150px; /* Minimum width for logo section */
+}
+
+.footer-logo {
+    max-width: 100%;
+    height: 200px;
+}
+
+/* Center: Navigation Links */
+.footer-center {
+    flex: 3;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    min-width: 400px; /* Minimum width for link groups */
+}
+
+.footer-links-group {
+    margin-bottom: 20px;
+}
+
+.footer-center h4 {
+    color: white;
+    padding:20px;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.footer-center ul {
+    list-style: none;
+}
+
+.footer-center ul li a {
+    color:white;
+    line-height: 1.4;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+}
+
+.footer-center ul li a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Right Side: Profile Image */
+.footer-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end; /* Aligns the image to the right within its container */
+    min-width: 120px;
+}
+
+.profile-img{
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* Makes the image round */
+    object-fit: cover; /* Ensures the image covers the area without stretching */
+
+}
+
+/* Follow on Us & Social Icons */
+.footer-social {
+    max-width: 1200px;
+    margin: 20px auto;
+    text-align: right;
+    padding-top: 20px;
+}
+
+.footer-social p {
+    margin-bottom: 10px;
+    font-size: 20px;
+    color: white;
+    text-align: right;
+}
+
+.footer-social a {
+    color: #fff;
+    font-size: 24px;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+/* Add specific colors or hover effects as needed for icons */
+.footer-social .fa-youtube:hover { color: #ff0000; }
+.footer-social .fa-chrome:hover { color: #4285F4; }
+.footer-social .fa-facebook-f:hover { color: #3b5998; }
+.footer-social .fa-twitter:hover { color: #55acee; }
+
+
+/* Footer Bottom */
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    padding-top: 20px;
+
+}
+
+.footer-bottom p {
+    font-size: 1.4rem;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.footer-bottom a {
+    color: white;
+    font-size: 1.4rem;
+    text-decoration: none;
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design: Media Query for smaller screens */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column; /* Stacks items vertically */
+        align-items: center; /* Centers items in the stack */
+    }
+
+    .footer-left, .footer-center, .footer-right {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .footer-center {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-links-group {
+        margin-bottom: 20px;
+    }
+
+    .footer-right {
+        justify-content: center; /* Centers the profile image on small screens */
+    }
+}
+/* Container for the whole section */
+.container-1 {
+    max-width: 1800px;
+    margin: 20px auto; /* Centers the container on the page */
+    padding: 0 20px;
+}
+
+/* Main title styling, centered */
+.main-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: black;
+}
+
+/* Grid container for the cards, uses CSS Grid for responsiveness */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 4 columns on large screens, adapts to screen size */
+    gap: 20px; /* Gap between cards */
+}
+
+/* Individual card styling */
+.card1 {
+    background-color: #f31b03;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Image wrapper to position the wishlist icon */
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 200px; /* Fixed height for consistent image size */
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures images cover the area without distortion */
+}
+
+/* Wishlist icon positioned at the top right */
+.wishlist-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    padding: 8px 10px;
+    cursor: pointer;
+    color: #e74c3c;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.wishlist-icon:hover {
+    color: #c0392b;
+}
+
+/* Card content section */
+.card-content {
+    padding: 15px;
+    text-align: center; 
+   background-color: #f31b03;
+}
+
+.card-title {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+    color: white;
+}
+
+.card-subtitle {
+    margin: 0 0 10px 0;
+    font-size: 0.9rem;
+    color: white;
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+/* Book Now Button */
+.book-now-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: white;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.book-now-btn:hover {
+    background-color: #2980b9;
+}
+
+/* Media Queries for responsiveness on different screen sizes */
+
+/* For screens smaller than 768px (tablets) */
+@media screen and (max-width: 768px) {
+    .card-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* 2 columns */
+    }
+    .main-title {
+        font-size: 1.5rem;
+    }
+}
+
+/* For screens smaller than 480px (mobile) */
+@media screen and (max-width: 480px) {
+    .card-grid {
+        grid-template-columns: 1fr; /* 1 column, stack vertically */
+    }
+    .container-1 {
+        padding: 0 10px;
+    }
+}
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-top">
+            <div class="logo">
+                <img src="images/logo1.png" alt="Logo">
+            </div>
+
+            <div class="search-container">
+                <input type="text" placeholder="Search destinations, packages, etc.">
+                <i class="fa fa-search search-icon"></i>
+            </div>
+
+            <div class="user-icons">
+             <a href="profile.html"><img src="images/Photo by Joey Nicotra.png" alt="Profile" class="profile-img"></a>
+              <a href="wishlist.html"><i class="fa fa-heart icon"></i></a>  
+              <a href="cart.html"><i class="fa fa-shopping-cart icon"></i></a> 
+                   <i class="fa fa-bell icon"></i>
+            </div>
+        </div>
+
+        <nav class="navbar-links">
+            <a href="index.html"class="active">Home Page</a>
+            <a href="destination.html">Destinations</a>
+            <a href="categories.html">Categories</a>
+            <a href="packages.html">Package</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    
+    <div class="container">
+      <a href="enquiry.html"><img src="images/h1.png" alt="Responsive full width image" class="full-width-img"></a>  
+    </div>
+    <br><br>
+
+    <div class="main-container">
+        <h1 class="centered-title">Why Choose Us!</h1>
+        <div class="cards-container">
+            <div class="card">
+                <img src="images/hh1.png" alt="Card 1">
+                <p>"Trusted by 1Million travellers"</p>
+            </div>
+            <div class="card">
+                <img src="images/hh2.png" alt="Card 2">
+                <p>"Best Price Guarantee"</p>
+            </div>
+            <div class="card">
+                <img src="images/hh3.png" alt="Card 3">
+                <p>"certified Travel Experts"</p>
+            </div>
+            <div class="card">
+                <img src="images/hh4.png" alt="Card 4">
+                <p>"24/7 Customer Support"</p>
+            </div>
+        </div>
+    </div>
+
+      <div class="container">
+        <img src="images/ha1.png" alt="Responsive full width image" class="full-width-img">
+    </div>
+    
+
+     <div class="main-container">
+        <h1 class="centered-title">Popular Destination</h1>
+        <div class="cards-container">
+            <div class="card">
+              <a href="destination.html"><img src="images/c11.png" alt="Card 1"></a>  
+                <p>Paris</p>
+            </div>
+            <div class="card">
+               <a href="destination.html"><img src="images/c2.png" alt="Card 2"></a>    
+                <p>Bali</p>
+            </div>
+            <div class="card">
+               <a href="destination.html"> <img src="images/c3.png" alt="Card 3"></a>   
+                <p>Cape Town</p>
+            </div>
+            <div class="card">
+                <a href="destination.html"><img src="images/c4.png" alt="Card 4"></a>   
+                <p>Rome</p>
+            </div>
+             <div class="card">
+                <a href="destination.html"><img src="images/c5.png" alt="Card 4"></a>   
+                <p>California</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-1">
+        <h1 class="main-title">Our Featured Destinations</h1>
+        
+        <div class="card-grid">
+            <!-- Card 1 -->
+            <div class="card1">
+                <div class="image-wrapper">
+                    <img src="images/c11.png" alt="Destination 1">
+                    <span class="wishlist-icon"><i class="far fa-heart"></i></span>
+                </div>
+                <div class="card-content">
+                    <h2 class="card-title">Paris</h2>
+                    <p class="card-subtitle">6 Days / 5 Nights</p>
+                    <div class="price">₹1200</div>
+                <a href="booknow.html"><button class="book-now-btn">Book Now</button></a>   
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card1">
+                <div class="image-wrapper">
+                    <img src="images/c2.png" alt="Destination 2">
+                    <span class="wishlist-icon"><i class="far fa-heart"></i></span>
+                </div>
+                <div class="card-content">
+                    <h2 class="card-title">Bali</h2>
+                    <p class="card-subtitle">8 Cards / 7 Nights</p>
+                    <div class="price">₹2200</div>
+                   <a href="booknow.html"><button class="book-now-btn">Book Now</button></a>  
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card1">
+                <div class="image-wrapper">
+                    <img src="images/c3.png" alt="Destination 3">
+                    <span class="wishlist-icon"><i class="far fa-heart"></i></span>
+                </div>
+                <div class="card-content">
+                    <h2 class="card-title">Cape Town</h2>
+                    <p class="card-subtitle">& Days / 6 Nights</p>
+                    <div class="price">₹1800</div>
+                    <a href="booknow.html"><button class="book-now-btn">Book Now</button></a>  
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card1">
+                <div class="image-wrapper">
+                    <img src="images/c14.png" alt="Destination 4">
+                    <span class="wishlist-icon"><i class="far fa-heart"></i></span>
+                </div>
+                <div class="card-content">
+                    <h2 class="card-title">Rome</h2>
+                    <p class="card-subtitle">6 Days / 5 Nights</p>
+                    <div class="price">₹1200</div>
+                    <a href="booknow.html"><button class="book-now-btn">Book Now</button></a>  
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <img src="images/hr.png" alt="Responsive full width image" class="full-width-img">
+    </div>
+    
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Left side: Logo image -->
+            <div class="footer-left">
+                <img src="images/logo.png" alt="Company Logo" class="footer-logo">
+            </div>
+
+            <!-- Center: Navigation Links -->
+            <div class="footer-center">
+                <div class="footer-links-group">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="#">Who We Are</a></li>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Success</a></li>
+                        <li><a href="#">Vacation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Browse</a></li>
+                        <li><a href="#">Packages</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#">Adventure</a></li>
+                        <li><a href="#">Beach</a></li>
+                        <li><a href="#">City Tours</a></li>
+                        <li><a href="#">Family</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Contact & Social</h4>
+                    <ul>
+                        <li><a href="#">123 saik Street,Chennai,TN</a></li>
+                        <li><a href="#">+91-7867980-688</a></li>
+                        <li><a href="#">Wan@wanderwiaetravel.com</a></li>
+                        <li><a href="#">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right side: Profile image -->
+            <div class="footer-right">
+                <img src="images/f1.png" alt="Profile" class="profile-img">
+            </div>
+        </div>
+
+        <!-- Follow on Us section -->
+        <div class="footer-social">
+            <p>Follow on us:</p>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="Chrome"><i class="fab fa-chrome"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+
+        <!-- Footer Bottom: Copyright and T&C -->
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> wanderwisevacation. All rights reserved.</p>
+            <p><a href="#">Terms and Conditions</a> | <a href="#">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Update copyright year dynamically
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+    
+</body>
+</html>
